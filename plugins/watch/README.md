@@ -37,10 +37,18 @@ Each import writes a folder and Claude reads `recording.arec` in it:
 
 - A YouTube or Loom link gives a `clipy-context-<id>` folder in the current
   directory, with `recording.arec` (the same bytes as `recording.md`),
-  `transcript.json` and `manifest.json`.
+  `transcript.json` and `manifest.json`. Without `--sync`, URL imports are
+  transcript-only (no frames) and require captions or a Loom transcript with
+  readable speech; an accessible Loom link with no spoken words or no recorded
+  transcript returns `no_captions`.
 - A `--local` file import gives a folder under `~/clipy/recordings/` with
-  `recording.arec`, a copy of the video, `transcript.json`, `moments.json` and
-  a screenshot of each key moment in `frames/`.
+  `recording.arec`, a copy of the video (`recording.mp4`), `transcript.json`,
+  `moments.json`, `frames.json`, `metadata.json`, `status.json` and
+  screenshots under `frames/`. Because an imported video file has no click or
+  pointer sidecar, by default (with no model provider configured via
+  `clipy local setup --model-provider` to select spoken references) `frames/`
+  holds 3 evenly spaced overview samples (start, middle and near-end) rather
+  than selected key moments.
 
 AREC is the open format that makes a recording readable by AI agents: the
 transcript, the key moments with a frame of each, and timestamps, in plain
