@@ -42,13 +42,11 @@ Each import writes a folder and Claude reads `recording.arec` in it:
   readable speech; an accessible Loom link with no spoken words or no recorded
   transcript returns `no_captions`.
 - A `--local` file import gives a folder under `~/clipy/recordings/` with
-  `recording.arec`, a copy of the video (`recording.mp4`), `transcript.json`,
-  `moments.json`, `frames.json`, `metadata.json`, `status.json` and
-  screenshots under `frames/`. Because an imported video file has no click or
-  pointer sidecar, by default (with no model provider configured via
-  `clipy local setup --model-provider` to select spoken references) `frames/`
-  holds 3 evenly spaced overview samples (start, middle and near-end) rather
-  than selected key moments.
+  `recording.arec`, a copy of the video, `transcript.json`, `moments.json` and
+  screenshots under `frames/`. For local imports, when interaction data or
+  processing capabilities are limited, `frames/` may contain overview samples
+  rather than selected key moments. Check the frame metadata and `Capture gaps`
+  in `recording.arec` before describing what the frames represent.
 
 AREC is the open format that makes a recording readable by AI agents: the
 transcript, the key moments with a frame of each, and timestamps, in plain

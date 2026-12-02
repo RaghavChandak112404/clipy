@@ -95,11 +95,11 @@ clipy context import '<path to the file>' --local --json
 ```
 
 With `--local` the video, audio and screenshots stay on this machine and
-nothing is uploaded to Clipy. It saves screenshots under `frames/`: because an
-imported video file has no interaction sidecar, without a model provider
-configured (`clipy local setup --model-provider`) to select spoken references,
-`frames/` contains 3 evenly spaced overview samples rather than selected key
-moments. (If the user has set their own model provider or transcription key
+nothing is uploaded to Clipy. It saves screenshots under `frames/`. For local
+imports, when interaction data or processing capabilities are limited,
+`frames/` may contain overview samples rather than selected key moments. Check
+the frame metadata and `Capture gaps` before describing what the frames
+represent. (If the user has set their own model provider or transcription key
 with `clipy local setup`, the transcript or audio goes to that provider under
 its terms; the default uses neither.)
 
@@ -116,12 +116,12 @@ With `--json` the command prints one JSON object.
   carry only `error` (and `keptVideo` when the video was saved); read it.
 
 Read `recording.arec` with the Read tool. It is Markdown. Check `Capture gaps`
-and whether entries under `Key moments` are marked `"overview": true`
-(`Overview sample`): do not describe overview samples as selected key moments.
-When the question is about something on screen and the AREC lists frames, read
-the frame images it names (and note that on-screen events between overview
-samples are not pictured unless the user inspects `recording.mp4` or configures
-a model provider). Check `warnings` in the JSON: a transcript gap or a
+and the frame metadata under `Key moments` (such as `"overview": true` or
+`Overview sample`) before describing what the frames represent: do not present
+overview samples as selected key moments. When the question is about something
+on screen and the AREC lists frames, read the frame images it names, and note
+when on-screen events between sampled frames may not be pictured unless
+`recording.mp4` is inspected. Check `warnings` in the JSON: a transcript gap or a
 missing piece is reported there. A `--local` import still succeeds when the
 speech model is missing: `transcript.engine` is `failed`, `warnings` names the
 model, and the AREC has screenshots but no transcript. Tell the user, offer
